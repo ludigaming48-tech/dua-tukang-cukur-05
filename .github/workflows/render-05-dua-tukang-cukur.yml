@@ -1,0 +1,61 @@
+# Render 05_dua_tukang_cukur "Pilih Tukang Cukur yang Jelek" — lane TERISOLASI f9cbf03a
+# Repo KHUSUS video ini (BUKAN repo 03_tukang_parkir, BUKAN repo 04_padi_salibu).
+# Test dulu (mode=test, frame 0-59), baca log, baru full (mode=full, 1853 frame, 8 chunk paralel).
+# Video: 1080x1920, 30 fps, TOTAL 1853 frame (61,75 dtk = ceil(61.75*30)), sharp props (nolens+nonoise), CRF 16, image-format png.
+# Tanpa audio (voice masih placeholder) — output MP4 video-only.
+name: render-05-dua-tukang-cukur
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = frame 0-59 (1 chunk); full = semua 1853 frame dalam 8 chunk paralel'
+        required: true
+        default: 'test'
+        type: choice
+        options: [test, full]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(github.event.inputs.mode == 'full' && '[0,1,2,3,4,5,6,7]' || '[0]') }}
+    env:
+      VIDEO: 05_dua_tukang_cukur
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: code/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Compute frame range
+        id: range
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "full" ]; then
+            TOTAL=1853; COUNT=8
+            SIZE=$(( (TOTAL + COUNT - 1) / COUNT ))
+            START=$(( ${{ matrix.chunk }} * SIZE ))
+            END=$(( START + SIZE - 1 ))
+            if [ "$END" -gt $((TOTAL-1)) ]; then END=$((TOTAL-1)); fi
+          else
+            START=0; END=59
+          fi
+          echo "start=$START" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "chunk ${{ matrix.chunk }}: frames $START-$END"
+      - name: Render chunk
+        run: npx remotion render src/index.ts Video out/chunk-${{ matrix.chunk }}.mp4 --frames=${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }} --props=props_sharp.json --crf=16 --image-format=png --concurrency=2
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: code/out/chunk-${{ matrix.chunk }}.mp4
+          if-no-files-found: error
+          retention-days: 7

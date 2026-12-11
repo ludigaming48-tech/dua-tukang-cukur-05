@@ -1,0 +1,13 @@
+[hook] Dua tukang cukur, yang jelek paling ramai.
+[beni] Di kota ini, Beni potongannya rapi sekali, tapi pelanggannya sepi.
+[jono] Yang satu lagi Jono. Potongannya berantakan, tapi antreannya panjang sekali.
+[sinta] Sinta baru saja datang ke kota ini, bawa koper besar, mau potong rambut.
+[ejek] Warga tertawa keras. "Jangan ke Jono! Potongannya jelek sekali!"
+[cermin] Sinta menatap cermin besar di toko itu. Di cermin, potongan Beni rapi sekali.
+[sendiri] Tapi mereka tidak pernah cukur sendiri.
+[saling] Mereka saling mencukur.
+[rapi] Potongan rapi Beni itu hasil cukuran Jono.
+[acak] Potongan berantakan Jono itu hasil cukuran Beni.
+[ternyata] Ternyata, yang potongannya jelek itulah tukang cukur yang jago.
+[batasan] Tapi ini hanya berlaku bila mereka cuma saling mencukur. Ada tukang cukur ketiga, logika ini runtuh.
+[penutup] Sinta duduk di kursi Jono. Lima belas ribu, sekali cukur. Warga ikut antre.

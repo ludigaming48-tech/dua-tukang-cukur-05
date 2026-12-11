@@ -12,7 +12,9 @@
     "qc": "python3 src/engine/tools/qc_video.py",
     "audio": "python3 src/engine/tools/finalize_audio.py",
     "gates:04": "tsx --tsconfig src/videos/04_padi_salibu/tsconfig.json src/engine/check/gates.ts",
-    "still:04": "VIDEO=04_padi_salibu remotion still src/index.ts Preview out/still04.png --frame=60 --props=props_sharp.json --image-format=png"
+    "still:04": "VIDEO=04_padi_salibu remotion still src/index.ts Preview out/still04.png --frame=60 --props=props_sharp.json --image-format=png",
+    "gates:05": "tsx --tsconfig src/videos/05_dua_tukang_cukur/tsconfig.json src/engine/check/gates.ts",
+    "still:05": "VIDEO=05_dua_tukang_cukur remotion still src/index.ts Preview out/still05.png --frame=60 --props=props_sharp.json --image-format=png"
   },
   "dependencies": {
     "@fontsource/archivo-black": "^5.3.0",

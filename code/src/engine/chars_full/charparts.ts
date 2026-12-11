@@ -26,7 +26,7 @@ const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks +
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
-  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'engineer' | 'boss' | 'bossRage' | 'tycoon' | 'clerk' | 'conductor' | 'sedyatmo' | 'pekerja' | 'pekerja2' | 'slb_darto' | 'slb_sari' | 'slb_lurah';
+  | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker' | 'mary' | 'engineer' | 'boss' | 'bossRage' | 'tycoon' | 'clerk' | 'conductor' | 'sedyatmo' | 'pekerja' | 'pekerja2' | 'slb_darto' | 'slb_sari' | 'slb_lurah' | 'ck_beni' | 'ck_jono' | 'ck_sinta';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'braid';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'bowler' | 'tophat' | 'caping' | 'peci' | 'udeng';
@@ -74,6 +74,10 @@ export const LOOKS: Record<Who, Look> = {
   slb_darto: {skin: '#e8c9a8', hair: '#e8e4da', hairStyle: 'part', hat: 'udeng', hatCol: '#b8322a', hatBand: '#d8a840', outfit: 'vest', main: '#3a9a4a', second: '#f4ead6', accent: '#7ed321', pants: '#7a5a32', mustache: true, shoe: '#3a2620'},
   slb_sari: {skin: '#f8e6d6', hair: '#2a1f1a', hairStyle: 'braid', outfit: 'dress', main: '#f2c230', second: '#fbf7ee', accent: '#3a9a4a', scale: 0.64, headK: 1.12, shoe: '#3a2620'},
   slb_lurah: {skin: '#f2d6bd', hair: '#1e1a22', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', hatBand: '#d8a840', outfit: 'suit', main: '#2a5f9a', second: '#f4ead6', accent: '#d8a840', pants: '#6b4a2a', shoe: '#2a1d1a'},
+  // ---- CUKUR theme pack (05_dua_tukang_cukur, lane terisolasi; id baru, bukan daur ulang 04/03) ----
+  ck_beni: {skin: '#e8c9a8', hair: '#2a1f1a', hairStyle: 'part', outfit: 'vest', main: '#1e3a5f', second: '#f4ead6', accent: '#b2391f', pants: '#2a2a33', mustache: true, shoe: '#2a1d1a'},
+  ck_jono: {skin: '#f2d6bd', hair: '#1e1a22', hairStyle: 'kid', outfit: 'vest', main: '#b2391f', second: '#f4ead6', accent: '#1e3a5f', pants: '#3a2a26', shoe: '#2a1d1a'},
+  ck_sinta: {skin: '#f8e6d6', hair: '#5a2e1e', hairStyle: 'wave', outfit: 'dress', main: '#f2c230', second: '#fbf7ee', accent: '#1e3a5f', shoe: '#3a2620'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -118,6 +122,10 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   slb_darto:  {w: 1.04, h: 0.97, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.015, tilt: 0.06},   // lonjong, kumis putih, udeng merah
   slb_sari:   {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.0, sk: 0.03, lean: 0.0, tilt: -0.1},    // bulat ceria, kecil
   slb_lurah:  {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.02, lean: 0.01, tilt: 0.0}, // kotak, peci hitam
+  // ---- CUKUR theme pack ----
+  ck_beni:   {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: 0.02, lean: 0.01, tilt: 0.05},   // lonjong rapi, kumis, belah rapi
+  ck_jono:   {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.4, sk: -0.02, lean: -0.01, tilt: -0.12}, // kotak miring, rambut acak
+  ck_sinta:  {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.03, lean: 0.015, tilt: 0.08}, // bulat, wave
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
